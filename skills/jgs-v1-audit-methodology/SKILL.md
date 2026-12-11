@@ -2,6 +2,7 @@
 name: jgs-v1-audit-methodology
 role: audit-specialist
 description: JGS Model Audit — SE layer hygiene heuristics specialist. Runs six methodology checks (MT-001 to MT-006) covering SE layer coverage, requirements grounding, orphaned elements, allocation completeness, interface definition, and stub diagrams. Returns JSON findings conforming to the jgs-v1-audit finding schema.
+bridges: [v1]
 ---
 <!--
 Copyright (c) 2026 JG Systems Consulting Ltd. All Rights Reserved.

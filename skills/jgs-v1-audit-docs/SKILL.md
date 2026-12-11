@@ -2,6 +2,7 @@
 name: jgs-v1-audit-docs
 role: audit-specialist
 description: JGS Model Audit — documentation coverage specialist. Checks model elements for missing documentation using check_documentation_coverage. Returns a JSON array of findings conforming to the jgs-v1-audit finding schema.
+bridges: [v1]
 ---
 <!--
 Copyright (c) 2026 JG Systems Consulting Ltd. All Rights Reserved.

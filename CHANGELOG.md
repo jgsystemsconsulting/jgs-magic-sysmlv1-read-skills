@@ -5,6 +5,26 @@ See LICENSE for terms.
 
 # Changelog · JGS SysML v1 Read Skills
 
+## 0.3.1 - 2026-12-11
+
+Accuracy and bug-fix release on top of 0.3.0. No skill set changes: the pack
+still ships 18 read-only skills over the same FREE-tier bridge.
+
+- Installer: block-scalar skill descriptions now fold correctly, so
+  `jgs-v1-audit` keeps its full description in Codex, Gemini and Cursor
+  transforms instead of a literal `|`. `install.sh` calls `python` (not the
+  broken `python3` stub on Windows), and `--help` lists ZCode as a native
+  agent.
+- Docs: README and SKILLS.md descriptions now match skill frontmatter;
+  dispatcher routing covers `/jgs-v1-feedback`; stale install guidance
+  corrected in `docs/other-agents.md`.
+- Site: landing page enumerates all 18 skills, notes Cursor is excluded
+  from `--agent all`, and shows `--dry-run` before the real install.
+- Housekeeping: `.gitignore` excludes pipeline artifact directories,
+  NOTICE drops dependencies absent from this pack, plugin manifest lists
+  OpenClaw, ARCHITECTURE freshness refreshed, distribution review stamp
+  updated. Release gate passes.
+
 ## 0.3.0 - 2026-09-09
 
 New generation of the read-skills pack, superseding the pre-0.3 releases in this
@@ -12,9 +32,10 @@ repository's history. Rebranded to JGS SysML v1 Read Skills; the licence reverts
 the JGS EULA (the pack remains free of charge); the earlier releases stay under
 their existing tags as the Apache-2.0 record.
 
-- 18 read-only skills: the audit specialists (naming, docs, requirements,
-  duplicates, unused, methodology), navigate, inspect, search, impact, report,
-  diagrams, units, status, fixplan, and the in-pack `/jgs-v1-feedback` reporter.
+- 18 read-only skills: the `/jgs-v1` dispatcher, the `jgs-v1-audit` orchestrator,
+the audit specialists (naming, docs, requirements,
+duplicates, unused, methodology), navigate, inspect, search, impact, report,
+diagrams, units, status, fixplan, and the in-pack `/jgs-v1-feedback` reporter.
 - Installers for seven agent hosts: ZCode, Claude Code (default), OpenClaw,
   GitHub Copilot CLI, OpenAI Codex CLI, Gemini CLI, and Cursor (project-local).
 - Marketplace manifests for Claude Code, Cursor, Codex, and Gemini CLI.

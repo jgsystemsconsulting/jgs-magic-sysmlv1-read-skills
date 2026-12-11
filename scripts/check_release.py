@@ -164,7 +164,7 @@ for name, text in sorted(pages.items()):
 
 # -- Version agreement (RR-B-09 / RR-S-11) ---------------------------------
 
-VERSION = "0.3.0"
+VERSION = "0.3.1"
 rel_text = pathlib.Path("RELEASE-INFO.txt").read_text(encoding="utf-8",
                                                       errors="ignore") if pathlib.Path("RELEASE-INFO.txt").is_file() else ""
 m_rel = re.search(r"(?m)^Version:\s*(\S+)", rel_text)

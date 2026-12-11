@@ -34,7 +34,7 @@
   "applicationCategory": "DeveloperApplication",
   "applicationSubCategory": "Model-Based Systems Engineering",
   "operatingSystem": "Windows, macOS, Linux",
-  "softwareVersion": "0.3.0",
+  "softwareVersion": "0.3.1",
   "license": "https://labs.jgsystemsconsulting.com/licensing.html",
   "url": "https://jgsystemsconsulting.github.io/jgs-magic-sysmlv1-read-skills/",
   "codeRepository": "https://github.com/jgsystemsconsulting/jgs-magic-sysmlv1-read-skills",
@@ -53,7 +53,7 @@
     <span>CLASSIFICATION: <b>PUBLIC</b></span>
     <span>LICENCE: <b>FREE</b></span>
     <span>DOC-ID: <b>JGS-SKILLS-V1-READ</b></span>
-    <span>REV <b>0.3.0</b></span>
+    <span>REV <b>0.3.1</b></span>
     <span class="spacer"></span>
     <a href="https://labs.jgsystemsconsulting.com/licensing.html">Licence →</a>
     <a href="https://github.com/jgsystemsconsulting/jgs-magic-sysmlv1-read-skills">GitHub →</a>
@@ -121,7 +121,7 @@
       <div class="cell"><h3><code>/jgs-v1-report</code></h3><p>Shareable model-health report + Requirements Traceability Matrix.</p></div>
       <div class="cell"><h3><code>/jgs-v1-fixplan</code></h3><p>Turns audit findings into a read-only remediation plan.</p></div>
     </div>
-    <p style="margin-top:18px; font-size:0.9rem; color:var(--mute);">…plus the audit specialists (naming, docs, requirements, duplicates, unused, methodology), <code>/jgs-v1-diagrams</code>, <code>/jgs-v1-units</code>, and <code>/jgs-v1-status</code>. 18 in total: see <a href="https://github.com/jgsystemsconsulting/jgs-magic-sysmlv1-read-skills/blob/main/SKILLS.md">SKILLS.md</a>.</p>
+    <p style="margin-top:18px; font-size:0.9rem; color:var(--mute);">…plus the audit specialists (naming, docs, requirements, duplicates, unused, methodology), <code>/jgs-v1-diagrams</code>, <code>/jgs-v1-units</code>, <code>/jgs-v1-status</code>, and <code>/jgs-v1-feedback</code>. 18 in total: see <a href="https://github.com/jgsystemsconsulting/jgs-magic-sysmlv1-read-skills/blob/main/SKILLS.md">SKILLS.md</a>.</p>
   </section>
 
   <section id="usage">
@@ -153,11 +153,14 @@
   <section id="install">
     <p class="label sec-label">§05 · Install</p>
     <p style="margin:0 0 18px; color:var(--text);">Prerequisite: the <a href="https://github.com/jgsystemsconsulting/jgs-magic-sysmlv1-mcp">jgs-magic-sysmlv1-mcp</a> bridge installed and running (its FREE tier is enough), with a SysML v1 project open in CATIA Magic.</p>
-    <pre><span class="c"># clone, then install for Claude Code (default)</span>
+    <pre><span class="c"># preview first</span>
+python install.py --dry-run
+
+<span class="c"># apply (install for Claude Code, the default) ...</span>
 python install.py
 
-<span class="c"># preview first, or install for another agent</span>
-python install.py --dry-run
+<span class="c"># ... or install for another agent or every user-global agent
+# (--agent all excludes cursor, which is project-local)</span>
 python install.py --agent all</pre>
     <p style="margin-top:14px; font-size:0.9rem; color:var(--mute);">Skills install flat for short-name discovery (<code>/jgs-v1</code>). Restart your agent afterwards.</p>
   </section>
@@ -180,8 +183,8 @@ python install.py --agent all</pre>
     <p>Copyright (c) 2026 JG Systems Consulting Ltd. All Rights Reserved. Proprietary,
        see <a href="https://github.com/jgsystemsconsulting/jgs-magic-sysmlv1-read-skills/blob/main/LICENSE">LICENSE</a>.
        <a href="https://labs.jgsystemsconsulting.com/licensing.html">Commercial or academic licence enquiries</a>.
-       Requires <a href="https://github.com/jgsystemsconsulting/jgs-magic-sysmlv1-mcp">jgs-magic-sysmlv1-mcp</a>. REV 0.3.0.</p>
-    <div><span class="label">Rev</span><b>0.3.0</b></div>
+       Requires <a href="https://github.com/jgsystemsconsulting/jgs-magic-sysmlv1-mcp">jgs-magic-sysmlv1-mcp</a>. REV 0.3.1.</p>
+    <div><span class="label">Rev</span><b>0.3.1</b></div>
   </footer>
 
 </main>

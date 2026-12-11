@@ -2,6 +2,7 @@
 name: jgs-v1-audit-duplicates
 role: audit-specialist
 description: JGS Model Audit — duplicate elements specialist. Finds duplicate model elements using find_duplicates. Returns JSON findings conforming to the jgs-v1-audit finding schema.
+bridges: [v1]
 ---
 <!--
 Copyright (c) 2026 JG Systems Consulting Ltd. All Rights Reserved.

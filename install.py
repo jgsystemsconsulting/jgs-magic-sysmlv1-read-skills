@@ -18,6 +18,7 @@ installer therefore writes skills *flat* (top-level siblings, e.g.
 discovers them by their short names. Only `jgs-v1*` items are ever created or removed.
 
   Native SKILL.md agents (folder is copied unchanged):
+    zcode     ~/.zcode/skills/<skill>/SKILL.md
     claude    ~/.claude/skills/<skill>/SKILL.md       (default)
     openclaw  ~/.openclaw/skills/<skill>/SKILL.md
     copilot   ~/.copilot/skills/<skill>/SKILL.md       (GitHub Copilot CLI)
@@ -139,12 +140,24 @@ def parse_skill(skill_md: pathlib.Path) -> tuple[str, str, str]:
     if lines and lines[0].strip() == "---":
         end = next((i for i in range(1, len(lines)) if lines[i].strip() == "---"), None)
         if end is not None:
-            for ln in lines[1:end]:
+            i = 1
+            while i < end:
+                ln = lines[i]
+                i += 1
                 key, sep, val = ln.partition(":")
                 if not sep:
                     continue
                 key, val = key.strip(), val.strip()
-                if key == "name" and val:
+                if key == "description" and val in ("|", ">", "|-", ">-", "|+", ">+"):
+                    parts: list[str] = []
+                    while i < end:
+                        nxt = lines[i]
+                        if nxt.strip() and not nxt[:1].isspace():
+                            break
+                        parts.append(nxt.strip())
+                        i += 1
+                    description = " ".join(p for p in parts if p)
+                elif key == "name" and val:
                     name = val
                 elif key == "description" and val:
                     description = val

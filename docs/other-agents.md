@@ -61,7 +61,7 @@ files are **inlined into the prompt as an appendix**.
 2. Prefer `python install.py --agent <name> --dry-run` before a write.
 3. `--agent all` installs every **user-global** agent only; **cursor is excluded** (project-local). From the project root run `python install.py --agent cursor` when needed.
 4. Restart or reload the agent (see invoke notes per agent above).
-5. Count install artifacts under **that agent’s install path** (`jgs-v1*` directories for native agents; matching `.md`/`.toml`/`.mdc` files for transform agents). The count must match the skill count in `SKILLS.md`. Extra stale names usually mean a prior install; run `--uninstall` or `--force` and re-check.
+5. Count install artifacts under **that agent’s install path** (`jgs-v1*` directories for native agents; matching `.md`/`.toml`/`.mdc` files for transform agents). The count must match the skill count in `SKILLS.md`. Extra stale names usually mean a prior install; remove extra `jgs-v1*` entries not in the current pack by hand and re-check (`--uninstall` and `--force` only touch current same-named skills).
 
 ## What stays the same everywhere
 

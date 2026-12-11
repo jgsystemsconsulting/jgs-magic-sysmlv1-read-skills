@@ -2,6 +2,7 @@
 name: jgs-v1-audit-requirements
 role: audit-specialist
 description: JGS Model Audit — requirement coverage and traceability specialist. Checks requirement coverage and exports requirements matrix. Returns JSON findings conforming to the jgs-v1-audit schema.
+bridges: [v1]
 ---
 <!--
 Copyright (c) 2026 JG Systems Consulting Ltd. All Rights Reserved.

@@ -12,6 +12,7 @@ description: |
   Use when: auditing a SysML model for naming, documentation, requirement, duplicate, unused-type,
   or methodology issues. The report ends with an Engagement Brief listing JGS-FIXABLE findings
   and a contact CTA.
+bridges: [v1]
 ---
 <!--
 Copyright (c) 2026 JG Systems Consulting Ltd. All Rights Reserved.

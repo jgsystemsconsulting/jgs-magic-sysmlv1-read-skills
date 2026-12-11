@@ -1,6 +1,7 @@
 ---
 name: jgs-v1
 description: Dispatcher for all jgs-magic-sysmlv1-mcp FREE-tier skills — navigate, inspect, search, impact, audit, report, diagrams, units, status, fix-plan. Routes any free-tier SysML v1 request to the right specialist skill, and flags PRO-only capabilities (migration, cross-model, model writes).
+bridges: [v1]
 ---
 <!--
 Copyright (c) 2026 JG Systems Consulting Ltd. All Rights Reserved.
@@ -99,6 +100,7 @@ Match the user's request against the routing table below. Use the **first match*
 | "diagram export", "export diagrams", PNG, "review pack", "diagram inventory", "layout styles", "compare layouts" | `jgs-v1-diagrams` |
 | units, "quantity kind", "value types", "standard library types", "find unit" | `jgs-v1-units` |
 | "safety state", tier, "dev mode", "edit history", "what changed", "undo stack" | `jgs-v1-status` |
+| feedback, "file an issue", "report a gap", "skill improvement" | `jgs-v1-feedback` |
 
 ### PRO-tier capabilities (not in this free pack)
 
@@ -175,6 +177,7 @@ The following skills are provided by separate packs. If a skill is invoked and n
 | `jgs-v1-audit-duplicates` | jgs-magic-sysmlv1-read-skills |
 | `jgs-v1-audit-unused` | jgs-magic-sysmlv1-read-skills |
 | `jgs-v1-audit-methodology` | jgs-magic-sysmlv1-read-skills |
+| `jgs-v1-feedback` | jgs-magic-sysmlv1-read-skills |
 
 ---
 

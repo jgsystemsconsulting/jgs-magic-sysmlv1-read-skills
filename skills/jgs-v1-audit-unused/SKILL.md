@@ -2,6 +2,7 @@
 name: jgs-v1-audit-unused
 role: audit-specialist
 description: JGS Model Audit — unused types and definitions specialist. Detects unused model types using find_unused_types (v1+v2) and find_unused_definitions (v2 only). Returns JSON findings conforming to the jgs-v1-audit finding schema.
+bridges: [v1, v2]
 ---
 <!--
 Copyright (c) 2026 JG Systems Consulting Ltd. All Rights Reserved.

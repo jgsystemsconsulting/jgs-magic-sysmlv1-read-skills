@@ -1,6 +1,7 @@
 ---
 name: jgs-v1-diagrams
 description: Inventory and export SysML v1 diagrams — build a visual review pack of diagram images, list diagram kinds, and compare layout styles. FREE tier (read-only). Requires jgs-magic-sysmlv1-mcp. Trigger: "export diagrams", "diagram images", "PNG", "review pack", "visual review", "diagram inventory", "layout styles", "compare layouts".
+bridges: [v1]
 ---
 <!--
 Copyright (c) 2026 JG Systems Consulting Ltd. All Rights Reserved.
@@ -86,7 +87,7 @@ Quick taxonomy: symbol overlap · edge spaghetti · label truncation · cramped 
 orientation/aspect · disconnected/gridded boxes (no drawn paths) · blank/near-blank (→
 AMBIGUOUS, not a defect) · low contrast.
 
-- **Read-only skill:** you may NOT re-layout (no `auto_layout_diagram` — that's a write).
+- **Read-only skill:** you may NOT re-layout (no `mcp__jgs-sysmlv1__auto_layout_diagram` — that's a write).
   So here the self-check is **diagnostic only**: report defects per diagram in the output
   pack ("⚠️ overlap", "⚠️ labels clipped", or "clean"); recommend the user re-run layout in a
   PRO/write context. Max **1 scoring pass** (no fix loop — you can't fix read-only).

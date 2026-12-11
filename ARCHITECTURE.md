@@ -22,6 +22,7 @@ Agent skills pack: `skills/jgs-v1*/SKILL.md` installed via `install.py` into use
 | `docs/` | Durable invoke guides (`skill-usage.md`, `other-agents.md`); stager HTML is upstream |
 | `.github/` | CI validate workflow (inline checks; does not run repo Python) |
 | `.claude-plugin/` / `.cursor-plugin/` | Marketplace/plugin metadata |
+| `plugin.json` / `.agents/` | OpenAI agent-plugins root + Codex directory manifests |
 
 ## Boundaries
 
@@ -49,7 +50,7 @@ Agent skills pack: `skills/jgs-v1*/SKILL.md` installed via `install.py` into use
 
 ## Freshness
 
-- Date: 2026-09-11
-- Identity: 41aaa640adb7f09513e1896119ded090f2804227
+- Date: 2026-09-16
+- Identity: 79ac9837dc2fa9f4cd9ef370b15cc7565ae8bc7c
 - Structural hash: d5dc63b48544dbb7daa693a1f7b447c56c3fbc3bdd1ad1263f5af203c761f106
 - Engine: manual

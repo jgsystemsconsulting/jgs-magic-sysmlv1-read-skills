@@ -31,47 +31,23 @@ All other trademarks are the property of their respective owners and
 are used here for identification purposes only.
 
 ====================================================================
-THIRD-PARTY COMPONENTS — PLUGIN (JAVA / GROOVY)
+THIRD-PARTY COMPONENTS - THIS SKILLS PACK
 ====================================================================
 
-1. CATIA Magic / Cameo Systems Modeler SDK
-   Copyright Dassault Systèmes.
-   Proprietary. Used under a separate commercial agreement between the
-   Licensee and Dassault Systèmes. Not redistributed with this
-   Software. The Licensee must hold a valid Cameo Systems Modeler
-   licence to run this plugin.
+This pack ships skills (Markdown), a Python installer, and shell
+wrappers. It contains no Java/Groovy plugin code and no Python server
+code, and declares no third-party Python dependencies:
+`install.py` and `scripts/check_release.py` import only the Python
+standard library.
 
-2. Apache Groovy
-   Copyright the Apache Software Foundation.
-   Licensed under the Apache License, Version 2.0.
-   https://www.apache.org/licenses/LICENSE-2.0
-
-3. OpenJDK / Java Standard Library
-   Licensed under the GPLv2 with Classpath Exception (OpenJDK) or
-   equivalent Oracle Binary Code License.
-
-====================================================================
-THIRD-PARTY COMPONENTS — SERVER & LICENSING TOOLING (PYTHON)
-====================================================================
-
-1. cryptography (PyPI)
-   Copyright the cryptography developers.
-   Dual-licensed under Apache License 2.0 and BSD.
-   https://github.com/pyca/cryptography
-
-2. Model Context Protocol (MCP) Python SDK
-   Copyright Anthropic, PBC and MCP contributors.
-   Licensed under the MIT License.
-   https://github.com/modelcontextprotocol/python-sdk
-
-3. httpx, pytest, ruff, and other Python dependencies
-   Each governed by its own licence as declared in the relevant
-   distribution metadata. Consult the installed package metadata
-   (`pip show <package>`) for authoritative licence text.
-
-4. Python Standard Library
+1. Python Standard Library
    Copyright Python Software Foundation.
-   Licensed under the Python Software Foundation License.
+   Licensed under Python Software Foundation License.
+
+CATIA Magic / MSOSA, the jgs-magic-sysmlv1-mcp bridge, and the Model
+Context Protocol are external prerequisites this pack interoperates
+with; they are not bundled or redistributed here (see README.md).
+
 
 ====================================================================
 REFERENCE STANDARDS AND SPECIFICATIONS

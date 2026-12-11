@@ -5,10 +5,10 @@ See LICENSE for terms.
 
 # JGS SysML v1 Read Skills
 
-![Licence](https://img.shields.io/badge/licence-proprietary-blue) ![Version](https://img.shields.io/badge/version-0.3.0-green) ![Skills](https://img.shields.io/badge/skills-18-orange) ![Claude Code](https://img.shields.io/badge/Claude%20Code-compatible-8A2BE2) ![ZCode](https://img.shields.io/badge/ZCode-compatible-8A2BE2)
+![Licence](https://img.shields.io/badge/licence-proprietary-blue) ![Version](https://img.shields.io/badge/version-0.3.1-green) ![Skills](https://img.shields.io/badge/skills-18-orange) ![Claude Code](https://img.shields.io/badge/Claude%20Code-compatible-8A2BE2) ![ZCode](https://img.shields.io/badge/ZCode-compatible-8A2BE2)
 
-**Version:** 0.3.0  
-**Vendor:** JG Systems Consulting Ltd.  
+**Version:** 0.3.1
+**Vendor:** JG Systems Consulting Ltd.
 **Licence:** Free to use under the JGS EULA; see [LICENSE](LICENSE). Requires jgs-magic-sysmlv1-mcp (FREE tier).
 
 ---
@@ -29,7 +29,7 @@ Copy everything in the block below and paste it into your coding agent
 ```text
 You are installing jgs-magic-sysmlv1-read-skills (JGS SysML v1 Read Skills), a free-of-charge skills pack
 (JG Systems Consulting Ltd.) of read-only analysis skills for SysML v1 models in
-CATIA Magic. Repository: https://github.com/jgsystemsconsulting/jgs-magic-sysmlv1-read-skills (version 0.3.0). Do this in order:
+CATIA Magic. Repository: https://github.com/jgsystemsconsulting/jgs-magic-sysmlv1-read-skills (version 0.3.1). Do this in order:
 
 1. Read README.md and docs/skill-usage.md. Confirm the prerequisite: jgs-magic-sysmlv1-mcp is installed and reachable (FREE/read-only tier is enough), with a SysML v1 project open in CATIA Magic. Skills never modify the model.
 2. Run `python install.py --dry-run` and show the skill list and target. If it looks right, run `python install.py` (or `python install.py --agent <name>` / `--agent all` as requested).
@@ -43,24 +43,24 @@ CATIA Magic. Repository: https://github.com/jgsystemsconsulting/jgs-magic-sysmlv
 
 | Skill | What it does |
 |-------|-------------|
-| `jgs-v1` | Dispatcher for all jgs-magic-sysmlv1-mcp FREE-tier skills: navigate, inspect, search, impact, audit, repor… |
-| `jgs-v1-audit` | JGS Model Audit: free, read-only SysML model health audit |
-| `jgs-v1-audit-docs` | JGS Model Audit: documentation coverage specialist |
-| `jgs-v1-audit-duplicates` | JGS Model Audit: duplicate elements specialist |
-| `jgs-v1-audit-methodology` | JGS Model Audit: SE layer hygiene heuristics specialist |
-| `jgs-v1-audit-naming` | JGS Model Audit: naming conventions specialist |
-| `jgs-v1-audit-requirements` | JGS Model Audit: requirement coverage and traceability specialist |
-| `jgs-v1-audit-unused` | JGS Model Audit: unused types and definitions specialist |
-| `jgs-v1-diagrams` | Inventory and export SysML v1 diagrams: build a visual review pack of diagram images, list diagram kinds,… |
-| `jgs-v1-feedback` | Draft and file a pack or bridge issue on GitHub after one explicit user yes |
-| `jgs-v1-fixplan` | Turn a SysML v1 audit's findings into a read-only remediation plan: per-finding recommended action, the ex… |
-| `jgs-v1-impact` | Impact analysis for a SysML v1 element: map dependents, diagrams, and requirement links before making a ch… |
-| `jgs-v1-inspect` | Deep-dive a single SysML v1 element: type, structure, ports, relationships, allocations, stereotypes, tagg… |
-| `jgs-v1-navigate` | Navigate and inspect a SysML v1 model: produce a structured overview of packages, element counts, and diag… |
-| `jgs-v1-report` | Produce a shareable model-health report and Requirements Traceability Matrix (RTM) for a SysML v1 model, wr… |
-| `jgs-v1-search` | Full-text search across element names in a SysML v1 model and present ranked hits with type, qualified name… |
-| `jgs-v1-status` | Report the SysML v1 bridge safety state (tier/mode) and recent model edit history |
-| `jgs-v1-units` | Look up units, quantity kinds, and standard-library types in a SysML v1 model |
+| `jgs-v1` | Dispatcher for all jgs-magic-sysmlv1-mcp FREE-tier skills — navigate, inspect, search, impact, audit, report, diagrams, units, status, fix-plan. Routes any free-tier SysML v1 request to the right specialist skill, and flags PRO-only capabilities (migration, cross-model, model writes). |
+| `jgs-v1-audit` | JGS Model Audit — free, read-only SysML model health audit. Surfaces structural and methodology findings with element-ID links, severity grades, and a data-driven Engagement Brief. Invocation: /jgs-v1-audit [<root-package-qn-or-id>] Requires the JGS MCP bridge (v1 or v2) running on LicenceTier.FREE or higher. Makes no writes to the model. Use when: auditing a SysML model for naming, documentation, requirement, duplicate, unused-type, or methodology issues. The report ends with an Engagement Brief listing JGS-FIXABLE findings and a contact CTA. |
+| `jgs-v1-audit-docs` | JGS Model Audit — documentation coverage specialist. Checks model elements for missing documentation using check_documentation_coverage. Returns a JSON array of findings conforming to the jgs-v1-audit finding schema. |
+| `jgs-v1-audit-duplicates` | JGS Model Audit — duplicate elements specialist. Finds duplicate model elements using find_duplicates. Returns JSON findings conforming to the jgs-v1-audit finding schema. |
+| `jgs-v1-audit-methodology` | JGS Model Audit — SE layer hygiene heuristics specialist. Runs six methodology checks (MT-001 to MT-006) covering SE layer coverage, requirements grounding, orphaned elements, allocation completeness, interface definition, and stub diagrams. Returns JSON findings conforming to the jgs-v1-audit finding schema. |
+| `jgs-v1-audit-naming` | JGS Model Audit — naming conventions specialist. Checks model element names against SysML/UML naming conventions using the check_naming_conventions MCP tool. Returns a JSON array of findings conforming to the jgs-v1-audit finding schema. |
+| `jgs-v1-audit-requirements` | JGS Model Audit — requirement coverage and traceability specialist. Checks requirement coverage and exports requirements matrix. Returns JSON findings conforming to the jgs-v1-audit schema. |
+| `jgs-v1-audit-unused` | JGS Model Audit — unused types and definitions specialist. Detects unused model types using find_unused_types (v1+v2) and find_unused_definitions (v2 only). Returns JSON findings conforming to the jgs-v1-audit finding schema. |
+| `jgs-v1-diagrams` | Inventory and export SysML v1 diagrams — build a visual review pack of diagram images, list diagram kinds, and compare layout styles. FREE tier (read-only). Requires jgs-magic-sysmlv1-mcp. Trigger: "export diagrams", "diagram images", "PNG", "review pack", "visual review", "diagram inventory", "layout styles", "compare layouts". |
+| `jgs-v1-feedback` | Draft and file a pack or bridge issue on GitHub after one explicit user yes. Trigger: /jgs-v1-feedback |
+| `jgs-v1-fixplan` | Turn a SysML v1 audit's findings into a read-only remediation plan — per-finding recommended action, the exact computed fix where deterministic (rename mapping, removal list), and the PRO/DANGEROUS write tool that would apply each. FREE tier (read-only; computes fixes, never applies them). Requires jgs-magic-sysmlv1-mcp + a jgs-v1-audit findings file. Trigger: "fix plan", "remediation", "how do I fix", "proposed updates", "fix preview", "what to do about findings". |
+| `jgs-v1-impact` | Impact analysis for a SysML v1 element — map dependents, diagrams, and requirement links before making a change. FREE tier. Requires jgs-magic-sysmlv1-mcp. |
+| `jgs-v1-inspect` | Deep-dive a single SysML v1 element — type, structure, ports, relationships, allocations, stereotypes, tagged values, and requirement links in one dossier. FREE tier (read-only). Requires jgs-magic-sysmlv1-mcp. Trigger: "inspect", "tell me everything about", "describe this element/block/part", "what is X", "show details of". |
+| `jgs-v1-navigate` | Navigate and inspect a SysML v1 model — produce a structured overview of packages, element counts, and diagrams. FREE tier. Requires jgs-magic-sysmlv1-mcp. |
+| `jgs-v1-report` | Produce a shareable model-health report and Requirements Traceability Matrix (RTM) for a SysML v1 model, written to a file. FREE tier (read-only). Requires jgs-magic-sysmlv1-mcp. Trigger: "RTM", "traceability matrix", "requirements matrix", "model health report", "model summary report", "export a report". |
+| `jgs-v1-search` | Full-text search across element names in a SysML v1 model and present ranked hits with type, qualified name, and ID. FREE tier (read-only). Requires jgs-magic-sysmlv1-mcp. Trigger: "search", "find anything matching", "search the model for", "where is", "look for elements named". |
+| `jgs-v1-status` | Report the SysML v1 bridge safety state (tier/mode) and recent model edit history. FREE tier (read-only). Requires jgs-magic-sysmlv1-mcp. Trigger: "safety state", "what tier am I", "am I in write mode", "dev mode status", "edit history", "what changed recently", "undo stack". |
+| `jgs-v1-units` | Look up units, quantity kinds, and standard-library types in a SysML v1 model. FREE tier (read-only). Requires jgs-magic-sysmlv1-mcp. Trigger: "units", "quantity kind", "value types", "standard library types", "find unit", "what library types are available", "is there a unit for". |
 
 ---
 

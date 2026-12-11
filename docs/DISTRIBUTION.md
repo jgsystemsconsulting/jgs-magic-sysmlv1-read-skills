@@ -14,7 +14,7 @@ non-submitted row carries the decision and its date so the question stays closed
 until its premises change. Revisit at every release; never drop a row silently. An
 agent never marks a row `submitted`: filing is the maintainer's action, recorded here.
 
-Last reviewed: 0.3.0 / 2026-09-09
+Last reviewed: 0.3.1 / 2026-12-11
 
 Licence posture: proprietary EULA, free of charge (§0.3: directory eligibility keys
 off the licence, not the price).

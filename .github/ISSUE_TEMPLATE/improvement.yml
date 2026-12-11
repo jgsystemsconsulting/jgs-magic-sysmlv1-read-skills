@@ -6,7 +6,7 @@ body:
     id: version
     attributes:
       label: Pack version
-      description: Copy Version from RELEASE-INFO.txt (this release: 0.3.0).
+      description: Copy Version from RELEASE-INFO.txt (this release: 0.3.1).
     validations:
       required: true
   - type: dropdown

@@ -1,6 +1,7 @@
 ---
 name: jgs-v1-fixplan
 description: Turn a SysML v1 audit's findings into a read-only remediation plan — per-finding recommended action, the exact computed fix where deterministic (rename mapping, removal list), and the PRO/DANGEROUS write tool that would apply each. FREE tier (read-only; computes fixes, never applies them). Requires jgs-magic-sysmlv1-mcp + a jgs-v1-audit findings file. Trigger: "fix plan", "remediation", "how do I fix", "proposed updates", "fix preview", "what to do about findings".
+bridges: [v1]
 ---
 <!--
 Copyright (c) 2026 JG Systems Consulting Ltd. All Rights Reserved.
@@ -68,18 +69,18 @@ findings** (model-wide, e.g. MT-001/MT-006): skip per-element work, set `fix_kin
 
 | check_id | recommended_action | fix_kind | fix_preview (Slice 1) | apply_tool (tier) |
 |---|---|---|---|---|
-| NM-* | "Rename to convention." | `exact`* | **Compute the corrected name** (see Step 2a) → `old → new`. | `rename_element` (PRO) |
-| UN-* | "Remove unused type." | `exact` | The element is the removal target. | `delete_element` (**DANGEROUS**) |
-| MT-003 | "Remove or connect the orphan." | `exact` | The element is the removal target. | `delete_element` (**DANGEROUS**) |
-| DU-* | "Merge into the richer twin; remove the other." | `candidate` | Computed keeper + removals (Step 2b). | `delete_element` (**DANGEROUS**) |
-| RQ-001 | "Add a satisfy link to the realizing element." | `candidate` | Ranked candidate satisfier (Step 2b). | `add_satisfy` (PRO) |
-| RQ-002 | "Add a verify link (test/verification)." | `candidate` | Ranked candidate verifier (Step 2b). | `add_verify` (PRO) |
-| MT-002 | "Trace this root block to a requirement." | `candidate` | Ranked candidate requirement (Step 2b). | `add_satisfy` (PRO) |
-| MT-004 | "Allocate logical→physical." | `candidate` | Ranked candidate physical target (Step 2b). | `create_allocation` (PRO) |
-| MT-005 | "Type the port(s) with an interface block." | `candidate` | Suggested InterfaceBlock per port (Step 2b). | `set_type` (PRO) |
-| DC-* | "Add documentation describing purpose." | `manual` | LLM-drafted doc stub (Step 2c). | `set_documentation` (PRO) |
-| MT-001 | "Create a diagram/package for the missing SE layer." | `manual` | null. | `create_diagram` / `create_package` (PRO) |
-| MT-006 | "Populate or remove the stub diagram." | `manual` | null. | `populate_diagram` / `delete_element` (PRO/DANGEROUS) |
+| NM-* | "Rename to convention." | `exact`* | **Compute the corrected name** (see Step 2a) → `old → new`. | `mcp__jgs-sysmlv1__rename_element` (PRO) |
+| UN-* | "Remove unused type." | `exact` | The element is the removal target. | `mcp__jgs-sysmlv1__delete_element` (**DANGEROUS**) |
+| MT-003 | "Remove or connect the orphan." | `exact` | The element is the removal target. | `mcp__jgs-sysmlv1__delete_element` (**DANGEROUS**) |
+| DU-* | "Merge into the richer twin; remove the other." | `candidate` | Computed keeper + removals (Step 2b). | `mcp__jgs-sysmlv1__delete_element` (**DANGEROUS**) |
+| RQ-001 | "Add a satisfy link to the realizing element." | `candidate` | Ranked candidate satisfier (Step 2b). | `mcp__jgs-sysmlv1__add_satisfy` (PRO) |
+| RQ-002 | "Add a verify link (test/verification)." | `candidate` | Ranked candidate verifier (Step 2b). | `mcp__jgs-sysmlv1__add_verify` (PRO) |
+| MT-002 | "Trace this root block to a requirement." | `candidate` | Ranked candidate requirement (Step 2b). | `mcp__jgs-sysmlv1__add_satisfy` (PRO) |
+| MT-004 | "Allocate logical→physical." | `candidate` | Ranked candidate physical target (Step 2b). | `mcp__jgs-sysmlv1__create_allocation` (PRO) |
+| MT-005 | "Type the port(s) with an interface block." | `candidate` | Suggested InterfaceBlock per port (Step 2b). | `mcp__jgs-sysmlv1__set_type` (PRO) |
+| DC-* | "Add documentation describing purpose." | `manual` | LLM-drafted doc stub (Step 2c). | `mcp__jgs-sysmlv1__set_documentation` (PRO) |
+| MT-001 | "Create a diagram/package for the missing SE layer." | `manual` | null. | `mcp__jgs-sysmlv1__create_diagram` / `mcp__jgs-sysmlv1__create_package` (PRO) |
+| MT-006 | "Populate or remove the stub diagram." | `manual` | null. | `mcp__jgs-sysmlv1__populate_diagram` / `mcp__jgs-sysmlv1__delete_element` (PRO/DANGEROUS) |
 
 \*NM is `exact` **unless** the computed name collides (Step 2a) → downgrade that finding to `candidate`.
 
@@ -117,7 +118,7 @@ and reuse it (warn if the returned count equals 2000 — truncated).
   package whose name contains "Physical"; `fix_preview` = "allocate to <qn>".
 - **MT-005** — for each untyped port (`mcp__jgs-sysmlv1__get_ports({"element_id": "<block>"})`), enumerate
   InterfaceBlocks from the `walk_tree` result (type filter), rank by longest-common-prefix with the owning
-  block name, suggest the top one; if none, name `create_interface_block`. `fix_preview` = "type <port>
+  block name, suggest the top one; if none, name `mcp__jgs-sysmlv1__create_interface_block`. `fix_preview` = "type <port>
   with <IfB_qn>".
 
 If no candidate is found for a finding, keep `fix_kind=candidate` with
@@ -146,10 +147,10 @@ Group by effort tier mapped from `fix_kind`: **Quick-win = `exact`**, **Moderate
 
 ## Scope summary
 N of M fixable findings pre-computed.
-- PRO edits: <K> (e.g. renames via rename_element)
-- DANGEROUS edits: <J> (removals via delete_element — need enable_dangerous_writes)
+- PRO edits: <K> (e.g. renames via mcp__jgs-sysmlv1__rename_element)
+- DANGEROUS edits: <J> (removals via mcp__jgs-sysmlv1__delete_element — need enable_dangerous_writes)
 - Candidate / manual (need human review): <rest>
-Per-tool counts: rename_element <n> · delete_element <n> · add_satisfy <n> · …
+Per-tool counts: mcp__jgs-sysmlv1__rename_element <n> · mcp__jgs-sysmlv1__delete_element <n> · mcp__jgs-sysmlv1__add_satisfy <n> · …
 
 ## Quick-win (exact)
 ### [<finding id>] <title>
@@ -197,7 +198,7 @@ Read-only confirmed: edit history unchanged.
 - Do NOT apply any fix or call any write/mutation tool — this skill only proposes.
 - Do NOT plan against a findings file whose `root_package_id`/`project_name` differs from the open model.
 - Do NOT present a collision-prone NM rename as `exact` — downgrade to candidate.
-- Do NOT claim removals are a "PRO" fix — `delete_element` is DANGEROUS tier.
+- Do NOT claim removals are a "PRO" fix — `mcp__jgs-sysmlv1__delete_element` is DANGEROUS tier.
 
 ## Common Mistakes
 
@@ -205,5 +206,5 @@ Read-only confirmed: edit history unchanged.
 |---------|-----|
 | Planning against a stale or foreign findings file | Compare `root_package_id`/`project_name` against `get_root_package`, and check `get_edit_history` mtime — halt or warn rather than planning against the wrong model |
 | `walk_tree` truncation ignored | It defaults to `max_elements=200` — pass `max_elements=2000` and caveat any fix derived from a result that equals 2000 |
-| Treating a removal as a PRO-tier fix | `delete_element` is DANGEROUS tier, not PRO — label the tier of each write tool correctly in the plan |
+| Treating a removal as a PRO-tier fix | `mcp__jgs-sysmlv1__delete_element` is DANGEROUS tier, not PRO — label the tier of each write tool correctly in the plan |
 | Activity / StateMachine planned as "empty" from the tree | `walk_tree`/`get_element_structure` do NOT enumerate Activity nodes/edges or SM regions/transitions — judge behavioral content from `get_model_metrics` type counts, never the tree |
